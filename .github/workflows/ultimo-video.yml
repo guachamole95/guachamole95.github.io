@@ -1,0 +1,32 @@
+name: Ultimo video
+
+on:
+  schedule:
+    - cron: "23 * * * *"   # ogni ora controlla se è uscito un video nuovo
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ultimo video da YouTube
+        id: video
+        run: python3 scripts/ultimo_video.py
+
+      - name: Salva e ripubblica il sito
+        if: steps.video.outputs.cambiato == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ultimo.json img/ultimo.jpg
+          git commit -m "Ultimo video aggiornato"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"

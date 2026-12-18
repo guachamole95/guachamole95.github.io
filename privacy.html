@@ -1,56 +1,400 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy · Guach a Mole</title>
-<meta name="description" content="Informativa privacy della pagina dei link di Guach a Mole: niente cookie, niente tracciamento.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1a0638">
+<title>Privacy e cookie · Guach a Mole</title>
+<meta name="claude:search" content="Informativa privacy del sito di Guach a Mole: chi è il titolare, quali dati passano quando apri la pagina o scrivi un'email, fornitori, trasferimenti e diritti. Grafica viola con schizzi colorati, mascotte avocado e fumetto, indice a pulsanti.">
+<meta name="description" content="Chi tratta i dati, cosa succede quando apri il sito o scrivi un'email a Guach a Mole, fornitori e diritti.">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <style>
-@font-face{font-family:"Archivo Black";src:url(fonts/archivo-black.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Inter;src:url(fonts/inter-400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Inter;src:url(fonts/inter-800.woff2) format("woff2");font-weight:800;font-display:swap}
-:root{color-scheme:dark}
+
+:root{color-scheme:dark;--bianco:#f8f8f8;--soft:#d9ceef;--giallo:#f7ee00;--rosa:#f000c8;--ciano:#00e7ed;--piastra:#160930;--tit:'Archivo Black',Impact,sans-serif}
 *{box-sizing:border-box}
-html{background:#0d041c}
-body{margin:0;background:radial-gradient(120% 70% at 50% 10%,#2c0a5c 0%,#1a0638 45%,#0d041c 100%) fixed;color:#f8f8f8;font:16.5px/1.6 Inter,system-ui,sans-serif}
-main{max-width:680px;margin:0 auto;padding:28px 18px 48px}
-a{color:#00e7ed}
-.torna{display:inline-block;margin-bottom:18px;font-weight:800;text-decoration:none}
-h1{font:400 clamp(28px,8vw,38px)/1.05 "Archivo Black",Impact,sans-serif;margin:0 0 6px;text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000,4px 4px 0 #f000c8}
-.agg{color:#cdbfe6;font-size:14px;margin:0 0 22px}
-.breve{background:#f7ee00;color:#000;border:2px solid #000;border-radius:14px;padding:14px 16px;box-shadow:5px 6px 0 #000;font-weight:800;margin-bottom:28px}
-h2{font:400 19px/1.2 "Archivo Black",Impact,sans-serif;margin:28px 0 8px}
-p,li{color:#e9e2f5}
-ul{padding-left:20px}
+html{background:#0d041c;scroll-padding-top:20px}
+body{margin:0;color:var(--bianco);background:radial-gradient(120% 85% at 50% 0,#390c76,#1a0638 52%,#0d041c) fixed;font:clamp(16px,2.1vw,17px)/1.62 Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+.paint{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.paint img{position:absolute;width:clamp(128px,calc(77vw - 548px),330px);height:auto}
+.cyan{left:0;top:28%;transform:translateX(-34%) rotate(-18deg)}
+.pink{right:0;top:0;transform:translate(24%,-21%) rotate(28deg)}
+.yellow{right:0;bottom:0;transform:translate(28%,15%)}
+.wrap{position:relative;max-width:722px;padding:22px 24px 44px;margin:auto}
+a{color:var(--ciano);font-weight:800;text-underline-offset:.2em;text-decoration-thickness:1.5px}
+a:hover{color:var(--giallo)}
+:focus-visible{outline:3px solid var(--giallo);outline-offset:5px;border-radius:4px}
+.top,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.back,.links a,.action{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;text-decoration:none;border:2px solid var(--bianco);border-radius:13px;background:var(--piastra);color:var(--bianco);box-shadow:3px 4px var(--rosa);padding:8px 15px;line-height:1.25;font-size:15px;text-align:center}
+.back{border-color:var(--ciano);box-shadow:3px 3px #03010b}
+a svg{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.back svg,.links svg{color:var(--ciano)}
+.title{display:flex;align-items:center;gap:clamp(14px,3vw,26px);margin:24px 0 25px}
+.logo{width:24%;height:auto;transform:rotate(-5deg);filter:drop-shadow(3px 5px #0008)}
+h1,h2,h3{font:400 1em/1.12 var(--tit);margin:0;text-wrap:balance}
+h1,h2{text-shadow:-2px -2px #000,2px -2px #000,-2px 2px #000,2px 2px #000,4px 5px var(--rosa)}
+h1{font-size:clamp(34px,6.45vw,51px);letter-spacing:-.043em}
+.subtitle{font-size:14px;color:var(--soft);margin:9px 0 0}
+.bio{display:flex;gap:22px;align-items:center;margin:0 6px 26px 8px}
+.bio img{width:15%;max-width:88px;height:auto;filter:drop-shadow(3px 4px #0008)}
+.balloon{position:relative;flex:1;background:var(--bianco);color:#100620;border:3px solid #000;border-radius:19px;box-shadow:5px 6px var(--rosa);padding:17px 20px;font-size:16px;line-height:1.45;font-weight:600;margin:0}
+.balloon:before,.balloon:after{content:"";position:absolute;right:100%;top:43%;border:12px solid transparent;border-left:0;border-right:19px solid #000}
+.balloon:after{border-right-color:var(--bianco);margin-right:-5px}
+.balloon b{display:block;font:400 20px/1.18 var(--tit);margin:0 0 6px}
+.links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;padding:4px 4px 6px 0}
+.links a{flex-direction:column;min-height:78px;font-size:15px;padding:10px 4px}
+.links svg{width:24px;height:24px}
+.links a:hover,.back:hover,.links a:focus-visible,.back:focus-visible{background:var(--ciano);border-color:#100620;color:#100620}
+.links a:hover svg,.back:hover svg,.links a:focus-visible svg,.back:focus-visible svg{color:inherit}
+.links a:active,.back:active,.action:active{transform:translate(2px,2px);box-shadow:none}
+section:target h2{color:var(--giallo)}
+section{margin-top:36px}
+h2{font-size:clamp(24px,4.6vw,32px);letter-spacing:-.025em;margin-bottom:20px}
+h3{font-size:19px;color:var(--giallo);margin:25px 0 8px}
+p{margin:0 0 13px}
+strong{font-weight:800}
+.contact{background:var(--piastra);border:2px solid var(--bianco);border-radius:17px;box-shadow:5px 6px var(--ciano);margin:0 6px 0 0;padding:19px 22px}
+.contact p:last-child,.opposition p:last-child{margin:0}
+.opposition{border-left:4px solid var(--giallo);padding-left:17px;margin:22px 0}
+.opposition h3{margin-top:0}
+.action{display:flex;position:relative;isolation:isolate;margin:36px auto;width:fit-content;max-width:100%;padding:15px 25px;color:#0d041c;background:var(--giallo);border-color:#080111;font:400 17px/1.3 var(--tit);box-shadow:4px 5px var(--rosa)}
+.action img{position:absolute;width:98%;height:98%;inset:1%;z-index:-1;pointer-events:none}
+.action:hover,.action:focus-visible{background:#fff;color:#0d041c;box-shadow:4px 5px var(--ciano)}
+.action:hover img,.action:focus-visible img{visibility:hidden}
+footer{margin-top:36px;padding:22px 0 0;border-top:1px solid #ffffff44}
+footer span{font:400 14px/1.3 var(--tit);color:var(--soft)}
+@media(max-width:930px){
+  .paint{position:absolute;height:500px;opacity:.73}
+  .paint img{width:clamp(106px,27vw,170px)}
+  .cyan{top:14%;transform:translateX(-42%)}.pink{top:17%;transform:translateX(48%)}
+  .yellow{top:52%;transform:translateX(60%)}
+  h1,.subtitle{position:relative}.subtitle{text-shadow:0 1px 3px #000,0 1px 7px #130329}
+}
+@media(max-width:670px){
+  .links{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .links a{flex-direction:row;min-height:50px;font-size:15px;padding:9px 5px}
+  .links a:last-child{grid-column:1/-1}
+  .links svg{width:20px;height:20px}
+}
+@media(max-width:570px){
+  .wrap{padding:14px 18px 30px}.title{gap:12px;margin:23px 0}.logo{width:30%}
+  h1{font-size:clamp(29px,8.75vw,39px);line-height:1.06}.subtitle{font-size:12px}
+  .bio{margin:0 6px 23px 0;gap:15px}.bio img{width:19%}.balloon{padding:13px;font-size:15px}.balloon b{font-size:17px}
+  .contact{padding:16px}
+  .top{gap:6px}.back{font-size:14px;padding:8px 10px;gap:6px}section{margin-top:30px}
+  .pink{top:10%;transform:translateX(46%)}
+  .paint .yellow{top:55%;left:0;right:auto;width:clamp(92px,27vw,122px);transform:translate(-17%,-28%) rotate(-18deg)}
+}
+@media(max-width:365px){
+  .links a{font-size:14px;gap:5px}.links svg{width:17px}
+  .back{padding:8px}
+}
+@media(forced-colors:active){
+  .paint,.action img{display:none}.links a,.back,.action{border:2px solid LinkText}
+}
+@media print{
+  *{background:none!important;color:#000!important;box-shadow:none!important;text-shadow:none!important;filter:none!important;transform:none!important}
+  body{font:11pt/1.45 sans-serif}.wrap{max-width:none;padding:0}.paint,.back,.logo,.bio img,.links,.action,footer,.balloon:before,.balloon:after{display:none}
+  .balloon,.contact,.opposition{border:1px solid;padding:10px}h1{font-size:24pt}h2{font-size:17pt}h3{font-size:13pt}h2,h3{break-after:avoid}
+  section{margin:18px 0}p,.contact,.bio{break-inside:avoid}
+}
+@font-face{font-family:"Archivo Black";font-weight:400;font-display:swap;src:url("fonts/archivo-black.woff2") format("woff2")}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url("fonts/inter-400.woff2") format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url("fonts/inter-600.woff2") format("woff2")}
+@font-face{font-family:Inter;font-weight:800;font-display:swap;src:url("fonts/inter-800.woff2") format("woff2")}
+
+.updated{font-size:14px;color:var(--soft);margin:30px 0 0}
+ul{margin:0 0 13px;padding-left:22px}li{margin:0 0 6px}
 </style>
 </head>
 <body>
+<div class="paint" aria-hidden="true">
+  <img class="cyan" src="img/schizzo_ciano.webp" alt="">
+  <img class="pink" src="img/schizzo_magenta.webp" alt="">
+  <img class="yellow" src="img/schizzo_giallo.webp" alt="">
+</div>
+<div class="wrap" id="inizio">
+<header>
+  <div class="top">
+    <a class="back" href="./"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Torna ai link</a>
+  </div>
+  <div class="title">
+    <img class="logo" src="img/logo.webp" alt="Guach a Mole" width="640" height="451">
+    <div><h1>Privacy e cookie</h1><p class="subtitle">Informativa ai sensi dell’art. 13 del GDPR · aggiornata il 18 dicembre 2026</p></div>
+  </div>
+  <div class="bio">
+    <img src="img/guacha.webp" width="300" height="466" alt="">
+    <p class="balloon"><b>Qui niente cookie.</b>Copertine e caratteri sono già sul sito. Quando scegli un video si apre YouTube: finché resti qui, il player non viene caricato.</p>
+  </div>
+  <nav class="links" aria-label="Indice dell’informativa">
+    <a href="#titolare"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2Z"/></svg>Titolare</a>
+    <a href="#visita"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>Navigazione</a>
+    <a href="#email"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
+    <a href="#fornitori"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h1M7 17.5h1"/></svg>Fornitori</a>
+    <a href="#diritti"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3.5 5v6c0 5 4 9 8.5 11 4.5-2 8.5-6 8.5-11V5Z"/><path d="m8 12 3 3 5-6"/></svg>I tuoi diritti</a>
+  </nav>
+</header>
 <main>
-  <a class="torna" href="./">← Torna ai link</a>
-  <h1>Informativa privacy</h1>
-  <p class="agg">Ultimo aggiornamento: 18 dicembre 2026</p>
+  <section id="titolare">
+    <h2>Chi tratta i tuoi dati</h2>
+    <div class="contact">
+      <p>Il titolare del trattamento per il sito <strong>Guach a Mole</strong> (guachamole95.github.io) è <strong>Christian Guazzini</strong>, che gestisce il canale Guach a Mole.</p>
+      <p>Per domande o richieste sui tuoi dati scrivi a <a href="mailto:guachamoleprivacy@gmail.com">guachamoleprivacy@gmail.com</a>.</p>
+      <p>Non è stato nominato un responsabile della protezione dei dati (DPO), perché per un’attività di queste dimensioni non è richiesto.</p>
+    </div>
+  </section>
 
-  <p class="breve">In breve: questa pagina non usa cookie, non ha statistiche, non ti traccia e non ti chiede nessun dato. Font e immagini stanno su questo stesso sito.</p>
+  <section id="visita">
+    <h2>Quando apri il sito</h2>
+    <p>Per mostrarti le pagine, il tuo browser invia al server l’indirizzo IP, l’indirizzo della risorsa richiesta e informazioni tecniche sul browser e sul dispositivo. Senza questa comunicazione il server non potrebbe inviarti i contenuti.</p>
+    <p>Il sito è ospitato su <strong>GitHub Pages</strong>. Secondo la documentazione di GitHub, quando visiti un sito Pages il tuo indirizzo IP viene registrato e conservato per la sicurezza del servizio, anche se non hai un account GitHub. Questi registri li gestisce GitHub per i propri scopi di sicurezza: il titolare non li usa e non li conserva. GitHub non indica una durata precisa e spiega che dipende dallo scopo e dagli obblighi di legge; i dettagli sono nella <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">sua informativa</a>.</p>
+    <p>Per la parte che lo riguarda, cioè scegliere dove pubblicare il sito e tenerlo disponibile e protetto, il titolare si basa sul legittimo interesse a far funzionare il sito (art. 6, par. 1, lett. f del GDPR). Il sito non raccoglie altri dati su di te e nessuno li usa per sapere chi sei.</p>
+    <h3>Cookie e statistiche</h3>
+    <p>Il sito non installa cookie, non salva dati nel tuo browser, non misura le visite e non usa pubblicità o profilazione. Non carica nulla da altri siti: niente video incorporati, pulsanti social o caratteri esterni. Per questo non trovi nessun banner. Il pulsante «Copia» scrive l’indirizzo email negli appunti del tuo dispositivo solo quando lo premi e non invia niente.</p>
+    <h3>Parametri nei link</h3>
+    <p>Se arrivi da Instagram o da un altro social, l’indirizzo della pagina può contenere parametri aggiunti dalla piattaforma, come fbclid o utm. Il sito non li legge e non li salva.</p>
+    <h3>Video e social</h3>
+    <p>Le anteprime dei video sono immagini salvate sul sito. Se segui un link verso YouTube, Telegram, Discord, TikTok, Instagram o Facebook, si apre il sito o l’app della piattaforma: sul telefono il pulsante prova ad aprire direttamente l’app e, se non ci riesce, apre la pagina web. Da quel momento si applicano le regole sulla privacy e sui cookie della piattaforma.</p>
+    <p>La sezione «L’ultimo video» si aggiorna con un’automazione che gira su GitHub e legge il feed pubblico del canale YouTube. Non usa dati di chi visita il sito.</p>
+  </section>
 
-  <h2>Chi gestisce il sito</h2>
-  <p>Il titolare del trattamento è Guach a Mole, il canale che trovi su YouTube come @GuachaMoleyt. Per qualsiasi domanda sulla privacy scrivi a <a href="mailto:guachamole95@gmail.com">guachamole95@gmail.com</a>.</p>
+  <section id="email">
+    <h2>Quando scrivi a Guach a Mole</h2>
+    <p>Puoi visitare il sito senza fornire nome o email. Se scrivi a <strong>guachamole95@gmail.com</strong> (collaborazioni e contatti) o a <strong>guachamoleprivacy@gmail.com</strong> (privacy), il titolare riceve il tuo indirizzo, l’eventuale nome del mittente, il testo e gli allegati che scegli di inviare. Fornire questi dati è facoltativo, ma senza un recapito valido non è possibile risponderti.</p>
+    <h3>Domande e proposte</h3>
+    <p>Per le domande generiche e i messaggi inviati per conto di un’azienda, il titolare usa i dati necessari a leggere, valutare e rispondere. La base giuridica è il legittimo interesse a gestire la corrispondenza ricevuta (art. 6, par. 1, lett. f del GDPR).</p>
+    <h3>Collaborazioni</h3>
+    <p>Se chiedi di definire le condizioni di un accordo di cui sarai parte, i dati necessari a valutarlo e prepararlo sono trattati per dare seguito alla tua richiesta (misure precontrattuali, art. 6, par. 1, lett. b del GDPR).</p>
+    <h3>Richieste sulla privacy</h3>
+    <p>Se eserciti uno dei tuoi diritti, i dati servono a gestire la richiesta e a poter dimostrare di averla gestita, come richiede la legge (art. 6, par. 1, lett. c del GDPR).</p>
+    <h3>Chi legge le email</h3>
+    <p>Le email le legge solo il titolare. Non vengono vendute né cedute, e non sono usate per newsletter o pubblicità. Possono passare solo dai fornitori indicati qui sotto, oppure essere comunicate alle autorità quando la legge lo richiede.</p>
+    <h3>Per quanto tempo</h3>
+    <ul>
+      <li>Le email che non portano a una collaborazione vengono cancellate entro 24 mesi dall’ultimo scambio.</li>
+      <li>Se nasce una collaborazione, la corrispondenza resta finché serve a gestirla e per il tempo richiesto da eventuali obblighi di legge, per esempio fiscali.</li>
+      <li>Le richieste sulla privacy restano finché serve a dimostrare di averle gestite correttamente.</li>
+    </ul>
+    <p>I dati non vengono usati per decisioni automatizzate né per profilazione.</p>
+  </section>
 
-  <h2>Quali dati vengono trattati</h2>
-  <ul>
-    <li><b>Dati tecnici di navigazione.</b> Il sito è ospitato da GitHub Pages (GitHub, Inc.). Quando apri la pagina, GitHub registra l'indirizzo IP del visitatore per la sicurezza e il buon funzionamento del servizio. Io non ho accesso a questi registri e non li uso. I dettagli sono nella <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">informativa privacy di GitHub</a>.</li>
-    <li><b>Email.</b> Se mi scrivi per una collaborazione, uso il tuo indirizzo e quello che mi scrivi solo per risponderti, e li tengo solo per il tempo necessario a gestire la richiesta.</li>
-  </ul>
-  <p>Non ci sono cookie, strumenti di statistica, pubblicità, moduli da compilare né contenuti caricati da altri siti. Il pulsante «Copia» copia l'email negli appunti del tuo dispositivo e non invia niente.</p>
+  <section id="fornitori">
+    <h2>Chi riceve i dati</h2>
+    <ul>
+      <li><strong>GitHub</strong> (GitHub, Inc. e GitHub B.V.) fornisce lo spazio web e registra gli indirizzi IP per la sicurezza, come spiegato sopra.</li>
+      <li><strong>Fastly</strong> è la rete che GitHub usa per consegnare le pagine al tuo browser e lavora per conto di GitHub.</li>
+      <li><strong>Google</strong> fornisce Gmail, il servizio di posta usato per i due indirizzi del sito. La sola visita alla pagina non invia niente a Google: i tuoi dati arrivano a Gmail solo se scrivi.</li>
+    </ul>
+    <h3>Trasferimenti fuori dallo Spazio economico europeo</h3>
+    <p>GitHub e Google possono trattare dati negli Stati Uniti. GitHub dichiara di aderire al quadro UE-USA per la protezione dei dati (Data Privacy Framework) e, per i trasferimenti verso paesi senza decisione di adeguatezza, di usare le clausole contrattuali standard della Commissione europea. Google dichiara che Google LLC è certificata nello stesso quadro e che usa le clausole contrattuali standard dove necessario.</p>
+    <p>Puoi leggere le informazioni sui trasferimenti di <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> e di <a href="https://policies.google.com/privacy/frameworks?hl=it">Google</a>, oppure scrivere al titolare per avere chiarimenti.</p>
+  </section>
 
-  <h2>Perché</h2>
-  <p>I dati tecnici servono a far funzionare il sito e a proteggerlo (legittimo interesse, art. 6.1.f del GDPR). L'email serve a risponderti quando sei tu a scrivermi (art. 6.1.b del GDPR).</p>
-
-  <h2>Link ad altri siti</h2>
-  <p>I pulsanti portano a YouTube, Telegram, Discord, TikTok, Instagram e Facebook. Quando li apri valgono le regole sulla privacy di quei servizi, non questa pagina. Sul telefono il pulsante prova ad aprire direttamente l'app, se ce l'hai.</p>
-
-  <h2>I tuoi diritti</h2>
-  <p>Puoi chiedere di vedere, correggere o cancellare i tuoi dati, o di limitarne l'uso, scrivendo all'email qui sopra. Se pensi che i tuoi dati siano trattati in modo scorretto, puoi fare reclamo al <a href="https://www.garanteprivacy.it">Garante per la protezione dei dati personali</a>.</p>
+  <section id="diritti">
+    <h2>I tuoi diritti</h2>
+    <p>Puoi chiedere al titolare se tratta tuoi dati, accedervi e correggerli. Nei casi previsti dal GDPR puoi anche chiederne la cancellazione, la limitazione del trattamento o la portabilità. Quest’ultima si applica ai dati che hai fornito e che sono trattati con strumenti automatizzati sulla base del consenso o di un contratto, comprese le misure precontrattuali.</p>
+    <div class="opposition">
+      <h3>Puoi opporti al trattamento</h3>
+      <p>Per motivi legati alla tua situazione particolare puoi opporti in qualsiasi momento ai trattamenti basati sul legittimo interesse. Il titolare interromperà il trattamento, salvo che dimostri motivi legittimi prevalenti o che i dati servano per accertare, esercitare o difendere un diritto in giudizio.</p>
+    </div>
+    <p>Il sito non ti chiede nessun consenso, quindi non c’è un consenso da revocare.</p>
+    <p>Scrivi a <a href="mailto:guachamoleprivacy@gmail.com">guachamoleprivacy@gmail.com</a>. Riceverai una risposta entro un mese dalla richiesta. Se la complessità o il numero delle richieste rendono necessaria una proroga, il titolare ti informerà entro il primo mese spiegandone i motivi. La proroga può durare al massimo altri due mesi.</p>
+    <p>Se ritieni che il trattamento violi il GDPR, puoi presentare reclamo all’autorità di controllo competente, in Italia il <a href="https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/4535524">Garante per la protezione dei dati personali</a>, o rivolgerti all’autorità giudiziaria.</p>
+    <a class="action" href="#titolare"><img src="img/pennellata_gialla.webp" alt="">Vai ai contatti<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+    <p class="updated">Ultimo aggiornamento: 18 dicembre 2026.</p>
+  </section>
 </main>
+<footer><span>Good Games. Good Stories.</span><a class="back" href="#inizio">Torna in alto<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3m-8 8 8-8 8 8"/></svg></a></footer>
+</div>
 </body>
+<!--
+Copyright 2017 The Archivo Black Project Authors (https://github.com/Omnibus-Type/ArchivoBlack)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
 </html>

@@ -171,11 +171,14 @@ section{margin-top:40px}
 .mail a{font-weight:800;font-size:17px;word-break:break-all}
 .mail button{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--bk);background:var(--ye);color:var(--bk);font:400 15px var(--tit);cursor:pointer;box-shadow:3px 4px 0 var(--bk)}
 .mail button:active{transform:translate(2px,3px);box-shadow:1px 1px 0 var(--bk)}
+.collab .nota{margin:14px 0 0;font-size:14px}
+.collab .nota a{color:var(--cy);font-weight:600}
 </style>
 <section class="collab" aria-labelledby="t-collab">
   <h2 id="t-collab">Collab e sponsor</h2>
   <p>Hai un gioco, un hardware o un progetto da far vedere? Scrivimi.</p>
   <div class="mail"><a href="mailto:guachamole95@gmail.com">guachamole95@gmail.com</a><button type="button" id="copia">Copia</button></div>
+  <p class="nota">Come tratto i dati di chi mi scrive: <a href="privacy.html#email">leggi l’informativa</a>.</p>
 </section>
 
 <style>
@@ -224,8 +227,14 @@ footer{margin-top:44px;text-align:center}
   // copia la mail
   const cp = document.getElementById("copia");
   cp.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText("guachamole95@gmail.com"); cp.textContent = "Copiata!"; }
-    catch (e) { cp.textContent = "Tienila premuta"; }
+    const mail = "guachamole95@gmail.com";
+    let ok = false;
+    try { await navigator.clipboard.writeText(mail); ok = true; }
+    catch (e) {
+      // ripiego per i browser dentro le app (Instagram, TikTok) che bloccano gli appunti moderni
+      try { const ta = document.createElement("textarea"); ta.value = mail; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); ok = document.execCommand("copy"); ta.remove(); } catch (e2) {}
+    }
+    cp.textContent = ok ? "Copiata!" : "Tienila premuta";
     setTimeout(() => cp.textContent = "Copia", 2000);
   });
 

@@ -2,7 +2,7 @@ name: Ultimo video
 
 on:
   schedule:
-    - cron: "23 * * * *"   # ogni ora controlla se è uscito un video nuovo
+    - cron: "8,23,38,53 * * * *"   # ogni quarto d'ora controlla se è uscito un video nuovo
   workflow_dispatch:
 
 permissions:
